@@ -1,10 +1,12 @@
-# Eleventy ignores
+# Build output
 .DS_Store
 Thumbs.db
 node_modules/
 yarn.lock
 _site/
 dist/
+build/
+.svelte-kit/
 
 # Logs
 logs
