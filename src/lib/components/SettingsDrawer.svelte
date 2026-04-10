@@ -6,7 +6,7 @@
 	import { loadTranslations } from '$lib/stores/i18n.svelte';
 	import {
 		threshold, sensitivity, inferenceInterval, inputGain, rumbleFilterFreq,
-		geoEnabled, geoThreshold,
+		geoEnabled,
 		detectionLaneCount,
 		specMinFreq, specMaxFreq, specMinDb, specMaxDb, specDuration, specAxisTicks,
 		labelLang, uiLang, SUPPORTED_LABEL_LANGS, LANG_LABELS, resetSettingsToDefaults
@@ -15,10 +15,9 @@
 	interface Props {
 		open: boolean;
 		onclose: () => void;
-		mode?: 'live' | 'explore';
 	}
 
-	let { open = $bindable(), onclose, mode = 'live' }: Props = $props();
+	let { open = $bindable(), onclose }: Props = $props();
 
 	let drawerEl: HTMLElement;
 
@@ -79,7 +78,7 @@
 	<div class="drawer-body">
 		<!-- Geolocation -->
 		<section class="settings-section">
-			<span class="section-label">{mode === 'explore' ? (t('sec_geomodel') || 'Geomodel') : (t('sec_detection') || 'Detection & Model')}</span>
+			<span class="section-label">{t('sec_detection') || 'Detection & Model'}</span>
 
 			<div class="hintable">
 				<div class="geo-toggle-row">
@@ -92,16 +91,6 @@
 				<p class="inline-hint">Filters species based on your current location.</p>
 			</div>
 
-			{#if mode === 'explore'}
-				<RangeSlider
-					label={t('lbl_occurrence_threshold') || 'Occurrence Threshold'}
-					bind:value={geoThreshold.value}
-					min={0.01}
-					max={0.25}
-					step={0.01}
-					format={(v) => `${Math.round(v * 100)}%`}
-				/>
-			{/if}
 		</section>
 
 		<!-- Language -->
@@ -132,9 +121,8 @@
 			</div>
 		</section>
 
-		{#if mode === 'live'}
-			<!-- Detection Controls -->
-			<section class="settings-section">
+		<!-- Detection Controls -->
+		<section class="settings-section">
 				<RangeSlider
 					label={t('lbl_threshold') || 'Threshold'}
 					bind:value={threshold.value}
@@ -264,7 +252,6 @@
 					format={(v) => `${v} dB`}
 				/>
 			</section>
-		{/if}
 
 		<button class="file-btn reset-btn" onclick={handleResetDefaults}>
 			{t('btn_reset_defaults') || 'Reset to defaults'}

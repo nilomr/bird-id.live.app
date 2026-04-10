@@ -10,7 +10,6 @@
 
 	const navItems = [
 		{ href: '/', key: 'nav_live', label: 'Live' },
-		{ href: '/explore', key: 'nav_explore', label: 'Explore' },
 		{ href: '/about', key: 'nav_about', label: 'About' }
 	];
 </script>

@@ -169,7 +169,7 @@
 </div>
 
 <FileLoader bind:this={fileLoaderEl} />
-<SettingsDrawer bind:open={settingsOpen} onclose={() => settingsOpen = false} mode="live" />
+<SettingsDrawer bind:open={settingsOpen} onclose={() => settingsOpen = false} />
 
 <style>
 	.instrument-panel {
